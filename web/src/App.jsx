@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
 import Home from './pages/Home.jsx';
+import Admin from './pages/Admin.jsx';
 import Game from './pages/Game.jsx';
 import Best from './pages/Best.jsx';
-import GameHost from './pages/GameHost.jsx';
+import GameHost, { PhotoHost } from './pages/GameHost.jsx';
+import PhotoGame from './pages/PhotoGame.jsx';
 
 // addresses look like  site/#/game  so any static host works without extra settings
 const PAGES = {
   '/': { title: 'بالحسانية', Page: Home },
+  '/admin': { title: 'الإدارة', Page: Admin },
   '/game': { title: 'لعبة الأمثال', Page: Game },
   '/game/best': { title: 'أحسن اللاعبين', Page: Best },
   '/game/host': { title: 'لعبة الأمثال · الشاشة', Page: GameHost },
+  '/photo': { title: 'حليلك ذ اسمو', Page: PhotoGame },
+  '/photo/host': { title: 'حليلك ذ اسمو · الشاشة', Page: PhotoHost },
 };
 
 function currentPath() {
