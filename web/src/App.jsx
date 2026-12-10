@@ -7,6 +7,7 @@ import Game from './pages/Game.jsx';
 import Best from './pages/Best.jsx';
 import GameHost, { PhotoHost } from './pages/GameHost.jsx';
 import PhotoGame from './pages/PhotoGame.jsx';
+import Record from './pages/Record.jsx';
 import { HASSAN_ON } from './features.js';
 
 // while Hassan is off, its addresses show the home page
@@ -25,6 +26,7 @@ const PAGES = {
   '/game/host': { title: 'لعبة الأمثال · الشاشة', Page: GameHost },
   '/photo': { title: 'حليلك ذ اسمو', Page: PhotoGame },
   '/photo/host': { title: 'حليلك ذ اسمو · الشاشة', Page: PhotoHost },
+  '/record': { title: 'التسجيل', Page: Record },  // not linked from the home page
 };
 
 function currentPath() {
