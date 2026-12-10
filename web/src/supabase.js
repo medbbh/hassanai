@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // public by design: row level security protects the data. Never put the secret key here.
-const URL = 'https://ivjlfwijefzfezjsprtb.supabase.co';
-const PUBLISHABLE_KEY = 'sb_publishable_WJm7wj_lXgrO7oRBb_UAHw_JzBmfovC';
+const URL = 'https://lxzhcmuptorimbsoinfh.supabase.co';
+const PUBLISHABLE_KEY = 'sb_publishable_itgQp_ho3bTWxiQg-u14MQ_QDgaRFpt';
 
 // visitors (anonymous sign-in)
 export const db = createClient(URL, PUBLISHABLE_KEY);
