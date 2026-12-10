@@ -1,0 +1,13 @@
+project_id = "hassaniya-robot"
+
+[auth]
+enable_anonymous_sign_ins = true
+
+[auth.rate_limit]
+# anonymous sign-ins per hour from one IP address. The default is 30, but a whole room on the venue Wi-Fi
+# shares one address, so 30 players would lock the rest out. Set back to 30 after Builder Day.
+anonymous_users = 1000
+
+[functions.hassan]
+# the function checks the user's login itself
+verify_jwt = false

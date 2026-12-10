@@ -1,0 +1,56 @@
+# secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# private voice recordings must never be committed
+voice_choices/
+recording/
+# other people's stories, never published
+stories/
+# other people's datasets: kept on this PC and in the database, not published
+hassaniya_examples.jsonl
+hassaniya_proverbs.jsonl
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.flac
+*.aac
+*.webm
+
+# web app
+web/node_modules/
+web/dist/
+
+# Supabase CLI working files
+supabase/.temp/
+supabase/.branches/
+
+# editor and system files
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# lines for the recording page: dataset sentences, not published
+reading_list.txt
+
+# photo game files: downloaded again by photo_setup.py, their list and credits are in photos.tsv
+photo_game/
+
+# Gemini drafts of question and answer pairs: drafts until a person has corrected them
+chat_pairs_draft*.jsonl
+
+# Alexandria (UBC-NLP, CC BY-NC 4.0): other people's dataset, kept on this PC, not published
+alexandria_mr.jsonl
+alexandria_finetune.jsonl
+alexandria_train.jsonl
+alexandria_test.jsonl
+approved_pairs_test.jsonl
+finetune_out/

@@ -1,0 +1,292 @@
+/* colors from the blue daraa, its gold stitching and sand */
+:root {
+  --night: #0f1b3d;
+  --panel: #1b2b5c;
+  --indigo: #2b4bb3;
+  --sand: #f2e6cb;
+  --gold: #e8ac35;
+  --ink: #101a33;
+  --text: #f5f0e3;
+  --muted: #a9b5da;
+  --good: #3dba84;
+  --bad: #ea6a55;
+  --display: 'Reem Kufi', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--text); font-family: var(--body); line-height: 1.6; }
+h1 { font-family: var(--display); line-height: 1.25; font-size: 2.4rem; margin: 0.2em 0 0.5em; }
+h2 { line-height: 1.4; font-size: 1.5rem; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button {
+  border: 0; border-radius: 999px; padding: 10px 20px; background: var(--gold); color: var(--ink);
+  font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: default; }
+button.quiet { background: var(--panel); color: var(--text); }
+button.danger { background: var(--bad); }
+textarea { resize: vertical; line-height: 1.7; }
+input, textarea {
+  width: 100%; min-width: 0; padding: 12px 14px; border: 0; border-radius: 12px;
+  background: var(--sand); color: var(--ink);
+}
+:focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; }
+
+.page { margin: 0 auto; padding: 20px 16px 40px; }
+.narrow { max-width: 540px; }
+.center { text-align: center; }
+.muted { color: var(--muted); margin: 0.5em 0; }
+.back { display: block; text-align: start; color: var(--muted); margin-bottom: 8px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* home */
+.home { max-width: 1000px; }
+.home header { padding: 28px 0 12px; }
+.home h1 { font-size: clamp(3.2rem, 14vw, 6rem); margin: 0; color: var(--sand); }
+.home header p { color: var(--muted); font-size: 1.15rem; margin: 4px 0 0; }
+/* a row of gold stitches */
+.home header::after {
+  content: ''; display: block; height: 6px; margin-top: 18px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, transparent 18px 28px);
+}
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+.product { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; padding: 24px 20px; }
+.product h2 { font-family: var(--display); font-size: 2rem; margin: 18px 0 0; }
+.product h2 span { display: block; font-family: var(--body); font-size: 0.95rem; font-weight: 400; opacity: 0.75; }
+.product p { margin: 6px 0 18px; }
+.product strong { margin-top: auto; border-radius: 999px; padding: 10px 34px; }
+.product.hassan { background: var(--indigo); border-radius: 120px 120px 20px 20px; }
+.product.hassan strong { background: var(--gold); color: var(--ink); }
+/* switched off: the face stays alive, the button is clearly not one */
+.product.hassan.off { cursor: default; }
+.product.hassan.off strong { background: transparent; color: var(--muted); border: 2px dashed var(--muted); filter: none; }
+.beta {
+  display: inline-block; vertical-align: middle; padding: 0 10px; border: 2px solid var(--gold); border-radius: 999px;
+  color: var(--gold); font-family: var(--body); font-style: normal; font-weight: 600; font-size: 0.9rem; line-height: 1.6;
+}
+.product.game { background: var(--sand); color: var(--ink); border-radius: 20px; }
+.product.game strong { background: var(--ink); color: var(--sand); }
+.product.photo { background: var(--gold); color: var(--ink); border-radius: 20px; }
+.product.photo strong { background: var(--ink); color: var(--gold); }
+.product:hover strong { filter: brightness(1.15); }
+.sample { height: 150px; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; margin: 8px 0 16px; }
+.sample span { font-weight: 600; font-size: 2.4rem; line-height: 1.4; }
+.sample .blank {
+  width: 70%; height: 56px; border: 3px dashed var(--indigo); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; animation: fill 6s infinite;
+}
+/* the ending drops into the empty box, like a right answer in the game */
+.sample .blank b { font-weight: 600; font-size: 1.6rem; opacity: 0; animation: answer 6s infinite; }
+@keyframes fill {
+  0%, 38%, 94%, 100% { background: transparent; border-color: var(--indigo); border-style: dashed; }
+  48%, 86% { background: var(--good); border-color: var(--good); border-style: solid; }
+}
+@keyframes answer {
+  0%, 38% { opacity: 0; transform: translateY(-34px) scale(0.8); }
+  48% { opacity: 1; transform: translateY(0) scale(1.12); }
+  54%, 86% { opacity: 1; transform: translateY(0) scale(1); }
+  94%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+
+/* the photo game's card: a real photo to the edges, as tall as what the other cards show above their titles */
+/* the photo card has no padding of its own, so the photo fills it edge to edge without negative margins;
+   overflow hidden keeps anything from sticking out of the rounded corners */
+.product.photo { padding: 0 0 24px; overflow: hidden; }
+.product.photo h2, .product.photo p { padding: 0 20px; }
+.product figure { position: relative; align-self: stretch; width: 100%; height: 192px; margin: 0; }
+.product figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.product.photo h2 { margin-top: 34px; }
+.product figure small { position: absolute; top: 4px; right: 40px; color: var(--ink); font-size: 0.55rem; opacity: 0.55; }
+/* an answer box on the photo's edge: the name is typed, then turns green */
+.typed {
+  position: absolute; bottom: -26px; left: 0; right: 0; margin: 0 auto; width: max-content; min-width: 160px; height: 52px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--good);
+  border: 4px solid var(--gold); font-size: 1.6rem; line-height: 1.4; animation: typed-box 6s infinite;
+}
+.typed > span { position: relative; }
+.typed b { display: block; font-weight: 600; animation: type-word 6s infinite; }
+.typed i { position: absolute; top: 18%; bottom: 18%; left: -5px; width: 2px; background: var(--ink); opacity: 0; animation: type-caret 6s infinite; }
+@keyframes typed-box { 0%, 52%, 95%, 100% { background: var(--sand); } 58%, 90% { background: var(--good); } }
+@keyframes type-word {
+  0%, 15% { clip-path: inset(0 0 0 100%); animation-timing-function: steps(5); }
+  45%, 94% { clip-path: inset(0); animation-timing-function: step-end; }
+  95%, 100% { clip-path: inset(0 0 0 100%); }
+}
+@keyframes type-caret {
+  0%, 15% { left: 100%; opacity: 1; animation-timing-function: steps(5); }
+  45%, 52% { left: -5px; opacity: 1; }
+  58%, 94% { left: -5px; opacity: 0; }
+  95%, 100% { left: 100%; opacity: 1; }
+}
+/* one card per row: the whole photo fits */
+@media (max-width: 611px) { .product figure { height: auto; aspect-ratio: 4 / 3; } }
+
+/* Hassan */
+.face {
+  width: 220px; height: 150px; margin: 8px auto 16px; border-radius: 28px; background: var(--ink);
+  display: flex; align-items: center; justify-content: center; gap: 40px;
+}
+.eye { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); animation: blink 4s infinite, look 9s ease-in-out infinite; }
+.talking .eye { animation: talk 0.35s infinite alternate; }
+/* one blink, then a double blink */
+@keyframes blink {
+  0%, 36%, 42%, 76%, 82%, 88%, 100% { transform: scaleY(1); }
+  39%, 79%, 85% { transform: scaleY(0.1); }
+}
+/* looks to one side, back, then to the other */
+@keyframes look {
+  0%, 22%, 42%, 62%, 82%, 100% { translate: 0; }
+  27%, 37% { translate: -20px 0; }
+  67%, 77% { translate: 20px 0; }
+}
+@keyframes talk { to { transform: scaleY(0.35); } }
+/* waiting for the answer: the eyes bob in turn, the words say which step Hassan is on, and three dots light up */
+.thinking .eye { animation: think 1.3s ease-in-out infinite; }
+.thinking .eye:nth-child(2) { animation-delay: 0.25s; }
+@keyframes think { 50% { transform: translateY(-8px) scaleY(0.75); } }
+.status { min-height: 4.4rem; margin: 4px 0 6px; }
+.status b { display: block; font-weight: 600; font-size: 1.2rem; }
+.steps { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+.steps i { width: 10px; height: 10px; border-radius: 50%; background: var(--panel); transition: background-color 0.3s; }
+.steps i.on { background: var(--gold); }
+.steps i.now { background: var(--gold); animation: beat 0.9s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.6); } }
+.talk { font-size: 1.3rem; padding: 18px 34px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.talk.rec { background: var(--bad); }
+.row-form { display: flex; gap: 8px; margin-top: 14px; }
+.bubble { background: var(--panel); border-radius: 16px; padding: 12px 16px; margin: 10px 0; text-align: start; overflow-wrap: anywhere; }
+.bubble.mine { background: var(--indigo); }
+.bubble small { display: block; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.actions button { font-size: 0.9rem; padding: 4px 14px; }
+
+/* projector screens */
+.screen { max-width: 1200px; padding: 20px 32px 40px; }
+.screen h1 { font-size: 3rem; }
+.qr { margin: 0 auto; }
+.qr img { background: #fff; padding: 14px; border-radius: 14px; image-rendering: pixelated; max-width: 100%; }
+.qr figcaption { color: var(--bad); max-width: 320px; margin: 0 auto; }
+.screen-top { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.screen-top .qr { margin: 0; }
+.numbers { display: flex; flex-wrap: wrap; gap: 28px; margin: 0; }
+.numbers div { display: flex; flex-direction: column; }
+.numbers dd { margin: 0; font-family: var(--display); font-size: 2.8rem; color: var(--gold); }
+.numbers dt { color: var(--muted); font-size: 1.2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
+.bubble.big { font-size: 1.7rem; margin: 0; }
+.bubble.big small { font-size: 1.1rem; }
+.laugh { position: fixed; bottom: -70px; font-size: 3.5rem; pointer-events: none; animation: fly 2.5s ease-out forwards; }
+@keyframes fly { to { transform: translateY(-90vh); opacity: 0; } }
+
+/* proverb game */
+.clock { font-family: var(--display); font-size: 3rem; color: var(--gold); line-height: 1.2; }
+.beginning { font-weight: 600; font-size: 1.9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.note { font-size: 1.35rem; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.top .back { margin: 0; }
+button.small { font-size: 0.95rem; padding: 4px 18px; }
+button.link { background: none; padding: 4px 8px; color: var(--muted); font-weight: 400; text-decoration: underline; }
+
+/* a question on a phone: one stitch per round, the proverb with its gap, the time, four endings */
+.stitches { display: flex; gap: 6px; margin: 8px 0 14px; }
+.stitches i { flex: 1; height: 6px; border-radius: 3px; background: var(--panel); transition: background-color 0.4s; }
+.stitches i.done { background: var(--gold); }
+.stitches i.now { background: var(--sand); }
+.proverb-card { background: var(--sand); color: var(--ink); border-radius: 20px; padding: 10px 14px 14px; }
+.proverb-card .beginning { color: var(--ink); margin: 0 0 8px; }
+.proverb-card .blank {
+  min-height: 60px; padding: 4px 10px; border: 3px dashed var(--indigo); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.4rem;
+  overflow-wrap: anywhere; transition: background-color 0.25s, border-color 0.25s;
+}
+.proverb-card .blank.mine { background: var(--gold); border: 3px solid var(--gold); }
+.proverb-card .blank.right { background: var(--good); border: 3px solid var(--good); }
+.proverb-card .blank span { animation: drop 0.35s ease-out; }
+.timer { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.timer.over { visibility: hidden; }  /* keeps its room, so nothing jumps at the reveal */
+.timer .bar { flex: 1; height: 10px; border-radius: 5px; background: var(--panel); overflow: hidden; }
+.timer .bar i { display: block; height: 100%; background: var(--gold); transform-origin: right; animation: drain linear forwards; }
+.timer.low .bar i { background: var(--bad); }
+.timer .clock { font-size: 1.8rem; min-width: 2ch; }
+.timer.low .clock { color: var(--bad); }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice {
+  position: relative; width: 100%; min-height: 60px; padding: 10px 44px; border-radius: 16px; font-size: 1.3rem;
+  background: var(--panel); color: var(--text); overflow-wrap: anywhere; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; animation: arrive 0.25s ease-out backwards;
+  transition: background-color 0.2s, color 0.2s, opacity 0.25s, transform 0.1s;
+}
+@media (hover: hover) { .choice:not(:disabled):hover { background: var(--indigo); } }
+.choice:not(:disabled):active { transform: scale(0.97); background: var(--indigo); }
+.choice:disabled { opacity: 1; }
+.choice.faded { opacity: 0.4; }
+.choice.mine { background: var(--gold); color: var(--ink); }
+.choice.right { background: var(--good); color: var(--ink); animation: pop 0.4s ease-out; }
+.choice.wrong { background: var(--bad); color: var(--ink); animation: shake 0.4s ease-in-out; }
+.choice.right::after, .choice.wrong::after { position: absolute; inset-inline-end: 16px; top: 50%; translate: 0 -50%; }
+.choice.right::after { content: '✓'; }
+.choice.wrong::after { content: '✗'; }
+.result { min-height: 5.5rem; }
+.result p { margin: 10px 0 0; }
+.note.good { color: var(--good); font-weight: 600; font-size: 1.6rem; animation: pop 0.4s ease-out; }
+.note.bad { color: var(--bad); font-weight: 600; }
+@keyframes drain { to { transform: scaleX(0); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pop { 50% { transform: scale(1.05); } }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.big-count { font-size: 1.8rem; margin: 12px 0; }
+.names { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.names button { font-size: 1.1rem; }
+.next-step { font-size: 1.3rem; padding: 14px 40px; margin-top: 20px; }
+.scores { list-style: none; padding: 0; max-width: 540px; margin: 12px auto 0; }
+.scores li { display: flex; justify-content: space-between; gap: 16px; background: var(--panel); border-radius: 10px; padding: 2px 20px; margin: 4px 0; font-size: 1.3rem; }
+.scores li.me { background: var(--gold); color: var(--ink); font-weight: 600; }
+.narrow .scores li { font-size: 1.1rem; padding: 6px 16px; }
+.walls { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px; }
+.walls section { flex: 1 1 300px; max-width: 420px; }
+.walls .qr { align-self: center; }
+
+/* the photo game: the photo keeps its own shape, in a box that never changes size during a question */
+.photo-card { height: clamp(180px, 42vh, 380px); display: flex; align-items: center; justify-content: center; }
+.photo-card img { max-width: 100%; max-height: 100%; border-radius: 16px; animation: arrive 0.3s ease-out; }
+/* with the keyboard open (the answer box has the focus): only the photo, the time and the box stay,
+   and the photo takes what is left of the visible height (--shown is set by PhotoQuestion.jsx) */
+.typing .top, .typing .meta, .typing .stitches, .typing .tries { display: none; }
+.typing .photo-card { height: clamp(110px, calc(var(--shown, 100vh) - 190px), 380px); }
+.misses { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; padding: 0; }
+.misses li {
+  padding: 0 14px; border-radius: 999px; background: var(--bad); color: var(--ink); text-decoration: line-through;
+  overflow-wrap: anywhere; animation: shake 0.4s ease-in-out;
+}
+.answer { display: flex; gap: 8px; }
+.answer input { font-size: 1.3rem; }
+.answer button { flex: none; }
+.the-answer { font-family: var(--display); font-size: 2.4rem; line-height: 1.4; color: var(--sand); margin: 4px 0; }
+.credit { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.photo-row { display: flex; gap: 12px; align-items: flex-start; }
+.photo-row img { width: 88px; height: 88px; flex: none; object-fit: contain; border-radius: 10px; background: var(--sand); }
+.photo-row > div { flex: 1; min-width: 0; }
+.photo-row .row-form { margin: 0 0 4px; }
+.hidden-photo img { opacity: 0.35; }
+input[type='file'] { background: var(--panel); color: var(--text); }
+
+/* the recording page */
+.meter { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden; margin-bottom: 18px; }
+.meter i { display: block; height: 100%; background: var(--gold); transition: width 0.3s; }
+.proverb-card .beginning.read { margin: 0; padding: 14px 0; }
+.saved { min-height: 1.7em; }
+.proverb-card + .stack { margin-top: 12px; }
+.record-moves { display: flex; justify-content: center; gap: 28px; margin-top: 10px; }
+audio { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eye, .talking .eye, .sample .blank, .sample .blank b { animation: none; }
+  .proverb-card .blank span, .choice, .choice.right, .choice.wrong, .note.good { animation: none; }
+  .photo-card img, .misses li, .typed, .typed b, .typed i { animation: none; }
+  .thinking .eye, .steps i.now { animation: none; }
+  .timer .bar i { animation: none; transform: scaleX(var(--left)); }  /* moves once a second */
+  .laugh { display: none; }
+}
